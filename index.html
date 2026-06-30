@@ -445,29 +445,7 @@
   </div>
 </footer>
 
-<script>
-  const sections = document.querySelectorAll('.section-banner');
-  const navLinks = document.querySelectorAll('.cat-nav a');
-  const nav = document.querySelector('.cat-nav');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + id));
-        const activeLink = nav.querySelector('.active');
-        if (activeLink) activeLink.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-    });
-  }, { threshold: 0.4, rootMargin: '-80px 0px -50% 0px' });
-  sections.forEach(s => observer.observe(s));
-  navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
-      const y = target.getBoundingClientRect().top + window.pageYOffset - nav.offsetHeight - 8;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    });
-  });
-</script>
+<script src="menu.js"></script>
+<script>initMenu();</script>
 </body>
 </html>
